@@ -1,0 +1,98 @@
+---
+title: "Iris Dataset Analysis"
+format:
+  html:
+    code-fold: true
+jupyter: python3
+
+---
+## 1. Introduction
+
+This report analyses the Iris flower dataset
+using Python.
+
+The Iris dataset was used in R.A. Fisher's classic 1936 paper, The Use of Multiple Measurements in Taxonomic Problems, and can also be found on the UCI Machine Learning Repository.
+
+It includes three iris species with 50 samples each as well as some properties about each flower. One flower species is linearly separable from the other two, but the other two are not linearly separable from each other.
+
+![](dataset-cover.jpg){width=800px fig-align="center"}
+
+## 2. Import Libraries
+
+```{python}
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+```
+## 3. Load Dataset
+
+```{python}
+df = pd.read_csv("Iris.csv")
+df.head()
+```
+## 4. Statistical Analysis
+
+```{python}
+df.describe()
+```
+## 5. Visualizations
+### Species Distribution
+```{python}
+#| fig-align: center
+species_counts = df['Species'].value_counts()
+
+plt.bar(species_counts.index, species_counts.values)
+plt.title("Distribution of Iris Species")
+plt.xlabel("Species")
+plt.ylabel("Number of Flowers")
+plt.xticks(rotation=20)
+plt.show()
+```
+
+### Distribution of flower species
+```{python}
+#| fig-align: center
+species_counts = df['Species'].value_counts()
+
+plt.pie(
+    species_counts,
+    labels=species_counts.index,
+    autopct='%1.1f%%',
+    startangle=90
+)
+
+plt.title("Distribution of Iris Species")
+plt.show()
+
+```
+### Average Petal Length by Species
+```{python}
+#| fig-align: center
+avg_petal = df.groupby('Species')['PetalLengthCm'].mean()
+
+plt.bar(avg_petal.index, avg_petal.values)
+
+plt.title("Average Petal Length by Species")
+plt.xlabel("Species")
+plt.ylabel("Average Petal Length (cm)")
+
+plt.show()
+```
+## 7. Findings and Observations
+
+Based on the analysis, the following observations
+were identified:
+
+1. The dataset contains three Iris species.
+2. Each species has an equal number of observations.
+3. The petal length differs across the three species.
+4. The histogram shows the distribution of sepal lengths.
+
+## 8. Conclusion
+
+The Iris dataset was successfully analysed using
+NumPy, Pandas and Matplotlib.
+
+Different visualisation techniques were used to
+understand the distribution and characteristics
+of the flower species.
